@@ -64,7 +64,7 @@ export async function initOrbitAccounts() {
       import(`${FIREBASE_CDN}/firebase-auth.js`),
       import(`${FIREBASE_CDN}/firebase-firestore.js`),
     ]);
-    const app = appSdk.getApps().length ? appSdk.getApp() : appSdk.initializeApp(config);
+    const app = appSdk.getApps().find(item => item.name === 'orbit-device-test') || appSdk.initializeApp(config, 'orbit-device-test');
     const auth = authSdk.getAuth(app);
     await authSdk.setPersistence(auth, authSdk.browserLocalPersistence);
     const db = storeSdk.getFirestore(app);
