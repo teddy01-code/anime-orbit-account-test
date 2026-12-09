@@ -1,5 +1,5 @@
 /* Account-safe saved-list state machine. No Firebase imports here so it can be unit-tested. */
-export const GUEST_KEY = 'orbit_discovery_saved';
+export const GUEST_KEY = 'orbit_device_test_guest_saved';
 
 export function createSavedListManager({
   storage = globalThis.localStorage,
