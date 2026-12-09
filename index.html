@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b0b13">
+  <meta name="description" content="Discover anime and find where to watch in South Africa.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.gstatic.com https://www.google.com/recaptcha/ https://www.gstatic.com/recaptcha/; style-src 'self' 'unsafe-inline'; connect-src 'self' https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://firestore.googleapis.com wss://firestore.googleapis.com https://www.googleapis.com https://firebaseinstallations.googleapis.com https://www.google.com/recaptcha/ https://recaptchaenterprise.googleapis.com; img-src 'self' data:; frame-src https://*.firebaseapp.com https://accounts.google.com https://www.google.com/recaptcha/ https://recaptcha.google.com/recaptcha/; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <title>Anime Orbit | Discover anime</title>
+  <link rel="stylesheet" href="style.css?v=accounts-local-1">
+</head>
+<body>
+<main class="wrap">
+  <header><div class="logo">◉ ANIME <span>ORBIT</span></div><span class="tag">DISCOVERY</span></header>
+  <section class="hero"><div class="kicker">DISCOVER • REAL ANIME</div><h1>Your anime universe.</h1><p>Explore real anime and find where to watch in South Africa.</p></section>
+  <p class="note">Independent discovery app. No episodes are hosted here. Availability, prices and subscriptions vary by provider and can change. Artwork is original, not official show artwork.</p>
+
+  <section class="account-panel" aria-labelledby="accountHeading">
+    <h2 id="accountHeading">Accounts &amp; cloud list</h2>
+    <p class="account-intro">Create an account to sync saved titles across devices. Email verification is required for cloud saves.</p>
+    <p id="signedInAs" class="signed-in-as" hidden></p>
+    <div id="accountForm">
+      <label class="field-label" for="accountEmail">Email</label>
+      <input id="accountEmail" type="email" autocomplete="email" inputmode="email" maxlength="254" required placeholder="you@example.com">
+      <label class="field-label" for="accountPassword">Password</label>
+      <input id="accountPassword" type="password" autocomplete="current-password" minlength="6" maxlength="128" required placeholder="At least 6 characters">
+      <div class="account-actions">
+        <button id="signIn" type="button">Sign in</button>
+        <button id="signUp" type="button">Create account</button>
+        <button id="resetPassword" type="button" class="quiet">Reset password</button>
+      </div>
+    </div>
+    <div id="signedInActions" class="account-actions" hidden>
+      <button id="signOut" type="button" class="quiet">Sign out</button>
+      <button id="resendVerification" type="button" hidden>Resend verification email</button>
+      <button id="refreshVerification" type="button" hidden>I've verified — refresh</button>
+      <button id="retrySync" type="button" class="quiet" hidden>Retry cloud sync</button>
+    </div>
+    <p id="accountStatus" class="account-status" role="status" aria-live="polite"></p>
+  </section>
+
+  <label class="search"><span aria-hidden="true">⌕</span><input id="search" type="search" placeholder="Search anime or genre" aria-label="Search anime or genre"></label>
+  <div class="orbit-tools"><button id="surprise" type="button">✦ Surprise me</button><button id="resetFilters" type="button">Clear search &amp; filters</button><label for="sortOrder">Sort <select id="sortOrder"><option value="original">Original order</option><option value="az">A to Z</option></select></label></div>
+  <p class="orbit-helper" id="listHelper">Guest saves stay in this browser on this device.</p>
+  <div class="filters" id="filters" aria-label="Filter by genre"></div>
+  <div class="section-head"><h2 id="heading">Explore anime</h2><span class="count" id="count" aria-live="polite"></span></div>
+  <div class="grid" id="grid"></div>
+  <p id="empty" class="empty" hidden></p>
+  <div class="external-search" id="external" hidden><p>Looking for something else? Search JustWatch South Africa for the name you typed.</p><a class="link-button" id="externalLink" target="_blank" rel="noopener noreferrer">Search JustWatch ↗</a></div>
+  <p class="note">Starter catalogue: 70 hand-picked titles, including 21 films, not a complete anime database. Links open third-party sites and do not guarantee availability. No affiliation with those services.</p>
+</main>
+<nav class="nav" aria-label="Main navigation"><button id="explore" class="active" type="button" aria-pressed="true">⌂ &nbsp; Explore</button><button id="list" type="button" aria-pressed="false">♡ &nbsp; My list</button></nav>
+<dialog id="details"><h2 id="detailTitle"></h2><p id="detailText"></p><p>Check the service for current availability in South Africa. A subscription or rental may be required.</p><a id="watch" target="_blank" rel="noopener noreferrer">Find on JustWatch SA ↗</a><a class="secondary" id="crunchy" target="_blank" rel="noopener noreferrer">Search Crunchyroll ↗</a><button id="close" type="button">Close</button></dialog>
+<script src="titles0.js?v=descriptions-20261208"></script>
+<script src="titles1.js?v=descriptions-20261208"></script>
+<script src="titles2.js?v=descriptions-20261208"></script>
+<script src="titles3.js?v=descriptions-20261208"></script>
+<script src="titles4.js?v=descriptions-20261208"></script>
+<script src="watchlinks.js?v=20261210"></script>
+<script type="module" src="app.js?v=accounts-local-1"></script>
+</body>
+</html>
