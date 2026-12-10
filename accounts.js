@@ -103,11 +103,17 @@ export async function initOrbitAccounts() {
     toggleSaved(id) { return manager.toggle(id); },
     async signup(email, password) {
       if (!firebase) return say('Accounts are not connected yet.', true);
+      let user;
       try {
         const result = await firebase.authSdk.createUserWithEmailAndPassword(firebase.auth, email.trim(), password);
-        await firebase.authSdk.sendEmailVerification(result.user);
-        say('Account created. Check your email and verify it before syncing your list.');
-      } catch (error) { say(friendlyError(error), true); }
+        user = result.user;
+      } catch (error) { say(friendlyError(error), true); return; }
+      try {
+        await firebase.authSdk.sendEmailVerification(user);
+        say('Account created. Open the verification email, then return here and tap I’ve verified — refresh.');
+      } catch (error) {
+        say('Your account was created, but the verification email could not be sent. Tap Resend verification email. ' + friendlyError(error), true);
+      }
     },
     async login(email, password) {
       if (!firebase) return say('Accounts are not connected yet.', true);
@@ -137,7 +143,13 @@ export async function initOrbitAccounts() {
         await firebase.authSdk.getIdToken(currentUser, true);
         currentUser = firebase.auth.currentUser || currentUser;
         await manager.setSession(currentUser);
-        say(currentUser.emailVerified ? 'Email verified. Loading your cloud list…' : 'Email is not verified yet. Use the link in your inbox, then try again.');
+        if (!currentUser.emailVerified) {
+          say('Email is not verified yet. Use the link in your inbox, then try again.');
+        } else if (manager.getState().error) {
+          say('Email verified, but your cloud list could not load. Tap Retry cloud sync.', true);
+        } else {
+          say('Email verified. Your cloud list is ready.');
+        }
       } catch (error) { say(friendlyError(error), true); }
     },
     async retrySync() {
