@@ -1,4 +1,4 @@
-import { initOrbitAccounts } from './accounts.js';
+import { initOrbitAccounts } from './accounts.js?v=signup-fix-1';
 
 const watchLinks = window.orbitWatchLinks || {};
 const titles = window.orbitTitles || [];
